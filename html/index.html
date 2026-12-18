@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>C5 Corvette · Fifth Generation, 1997–2004</title>
+        <meta name="description" content="A landing page for the fifth-generation Chevrolet Corvette: LS1 and LS6 power, the Z06, and the numbers that made it fast.">
+        <link rel="icon" href="c5.png">
+        <style>
+            :root {
+                --ink: #120b0c;
+                --ink-2: #1b1012;
+                --ink-3: #261518;
+                --paper: #f0efec;
+                --red: #cf1020;
+                --red-bright: #ff2d3f;
+                --chrome: #c9ccd0;
+                --chrome-dim: #8b9096;
+                --amber: #ffb300;
+                --hud: #8bffb0;
+
+                --font-display: "Helvetica Neue", "Arial Black", Helvetica, Arial, sans-serif;
+                --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+                --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+
+                --page: min(1180px, calc(100% - 48px));
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+            body {
+                margin: 0;
+                background:
+                    radial-gradient(900px 600px at 85% -10%, rgba(207, 16, 32, 0.22), transparent 70%),
+                    radial-gradient(700px 500px at -10% 30%, rgba(207, 16, 32, 0.1), transparent 70%),
+                    var(--ink);
+                color: var(--paper);
+                font-family: var(--font-body);
+                line-height: 1.6;
+                overflow-x: hidden;
+            }
+
+            ::selection {
+                background: var(--red);
+                color: white;
+            }
+
+            h1, h2, h3, p, ul, figure {
+                margin: 0;
+            }
+
+            a {
+                color: inherit;
+            }
+
+            img {
+                display: block;
+                max-width: 100%;
+            }
+
+            :focus-visible {
+                outline: 2px solid var(--amber);
+                outline-offset: 3px;
+            }
+
+            .wrap {
+                width: var(--page);
+                margin-inline: auto;
+            }
+
+            /* ---------- nav ---------- */
+
+            .nav {
+                position: sticky;
+                top: 0;
+                z-index: 30;
+                backdrop-filter: blur(14px);
+                background: rgba(18, 11, 12, 0.72);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .nav-inner {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 24px;
+                padding-block: 14px;
+            }
+
+            .brand {
+                display: flex;
+                align-items: baseline;
+                gap: 10px;
+                text-decoration: none;
+                font-family: var(--font-display);
+                font-weight: 900;
+                letter-spacing: -0.02em;
+            }
+
+            .brand b {
+                font-size: 28px;
+                color: var(--red-bright);
+                font-style: italic;
+            }
+
+            .brand span {
+                font-size: 13px;
+                letter-spacing: 0.32em;
+                text-transform: uppercase;
+                color: var(--chrome);
+            }
+
+            .nav-links {
+                display: flex;
+                gap: 28px;
+                flex-wrap: wrap;
+            }
+
+            .nav-links a {
+                text-decoration: none;
+                font-size: 14px;
+                color: var(--chrome);
+                padding-block: 4px;
+                border-bottom: 2px solid transparent;
+                transition: color 0.2s, border-color 0.2s;
+            }
+
+            .nav-links a:hover {
+                color: white;
+            }
+
+            .nav-links a.active {
+                color: white;
+                border-bottom-color: var(--red-bright);
+            }
+
+            /* ---------- hero ---------- */
+
+            .hero {
+                padding-block: 72px 88px;
+            }
+
+            .hero-inner {
+                display: grid;
+                grid-template-columns: 1.05fr 1fr;
+                gap: 56px;
+                align-items: center;
+            }
+
+            .hero-meta {
+                font-family: var(--font-mono);
+                font-size: 13px;
+                color: var(--chrome-dim);
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                margin-bottom: 22px;
+            }
+
+            .hero-meta::before {
+                content: "";
+                width: 34px;
+                height: 2px;
+                background: var(--red-bright);
+            }
+
+            .hero h1 {
+                font-family: var(--font-display);
+                font-weight: 900;
+                font-style: italic;
+                font-size: clamp(54px, 7.2vw, 96px);
+                line-height: 0.92;
+                letter-spacing: -0.035em;
+                text-wrap: balance;
+            }
+
+            .hero h1 em {
+                font-style: inherit;
+                color: transparent;
+                -webkit-text-stroke: 2px var(--red-bright);
+            }
+
+            .hero-copy p {
+                max-width: 52ch;
+                margin-top: 24px;
+                color: var(--chrome);
+                font-size: 17px;
+            }
+
+            .hero-actions {
+                display: flex;
+                gap: 14px;
+                margin-top: 32px;
+                flex-wrap: wrap;
+            }
+
+            .btn {
+                position: relative;
+                overflow: hidden;
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                padding: 13px 26px;
+                border-radius: 4px;
+                border: 1px solid transparent;
+                font: inherit;
+                font-weight: 700;
+                font-size: 15px;
+                text-decoration: none;
+                cursor: pointer;
+                transition: transform 0.2s, background 0.2s, border-color 0.2s, color 0.2s;
+            }
+
+            .btn:active {
+                transform: scale(0.97);
+            }
+
+            .btn-red {
+                background: var(--red);
+                color: white;
+            }
+
+            .btn-red:hover {
+                background: var(--red-bright);
+                transform: translateY(-2px);
+            }
+
+            .btn-ghost {
+                background: transparent;
+                color: var(--paper);
+                border-color: rgba(255, 255, 255, 0.28);
+            }
+
+            .btn-ghost:hover {
+                border-color: white;
+                transform: translateY(-2px);
+            }
+
+            .btn .arrow {
+                font-family: var(--font-mono);
+            }
+
+            .ripple {
+                position: absolute;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.4);
+                transform: scale(0);
+                animation: ripple 0.6s ease-out forwards;
+                pointer-events: none;
+            }
+
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+
+            .hero-visual {
+                position: relative;
+                padding: 34px 0 0 30px;
+            }
+
+            .hero-word {
+                position: absolute;
+                top: -34px;
+                left: -6px;
+                font-family: var(--font-display);
+                font-weight: 900;
+                font-style: italic;
+                font-size: clamp(150px, 19vw, 250px);
+                line-height: 0.8;
+                letter-spacing: -0.06em;
+                color: transparent;
+                -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.16);
+                user-select: none;
+                pointer-events: none;
+            }
+
+            .car-frame {
+                position: relative;
+                perspective: 1100px;
+            }
+
+            .car-frame img {
+                width: 100%;
+                aspect-ratio: 580 / 400;
+                object-fit: cover;
+                border-radius: 6px;
+                border: 1px solid rgba(255, 255, 255, 0.18);
+                box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+                cursor: zoom-in;
+                transition: transform 0.15s ease-out, box-shadow 0.3s;
+                will-change: transform;
+            }
+
+            .car-caption {
+                display: flex;
+                justify-content: space-between;
+                gap: 16px;
+                margin-top: 14px;
+                font-family: var(--font-mono);
+                font-size: 12px;
+                color: var(--chrome-dim);
+            }
+
+            .car-caption kbd {
+                font-family: inherit;
+                border: 1px solid rgba(255, 255, 255, 0.25);
+                border-radius: 3px;
+                padding: 0 5px;
+            }
+
+            /* ---------- gauge cluster ---------- */
+
+            .numbers {
+                padding-block: 40px 96px;
+            }
+
+            .cluster {
+                background: linear-gradient(180deg, #1c1214, #0d0708);
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                border-radius: 10px;
+                padding: 34px clamp(20px, 4vw, 44px) 30px;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .cluster::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
+                pointer-events: none;
+                opacity: 0.5;
+            }
+
+            .cluster-head {
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+                gap: 20px;
+                flex-wrap: wrap;
+                margin-bottom: 24px;
+                position: relative;
+                z-index: 1;
+            }
+
+            .cluster-head h2 {
+                font-family: var(--font-display);
+                font-weight: 900;
+                font-size: 22px;
+                letter-spacing: 0.02em;
+            }
+
+            .cluster-head p {
+                font-family: var(--font-mono);
+                font-size: 12px;
+                color: var(--chrome-dim);
+            }
+
+            .dials {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 18px;
+                position: relative;
+                z-index: 1;
+            }
+
+            .dial {
+                text-align: center;
+            }
+
+            .dial svg {
+                width: min(190px, 100%);
+                height: auto;
+                overflow: visible;
+            }
+
+            .dial .track {
+                fill: none;
+                stroke: rgba(255, 255, 255, 0.1);
+                stroke-width: 3;
+            }
+
+            .dial .tick {
+                stroke: rgba(255, 255, 255, 0.28);
+                stroke-width: 1.5;
+            }
+
+            .dial .tick.major {
+                stroke: rgba(255, 255, 255, 0.55);
+                stroke-width: 2;
+            }
+
+            .dial .needle {
+                stroke: var(--red-bright);
+                stroke-width: 3;
+                stroke-linecap: round;
+                transform: rotate(-120deg);
+                transform-origin: 60px 60px;
+                transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+                filter: drop-shadow(0 0 6px rgba(255, 45, 63, 0.6));
+            }
+
+            .dial .hub {
+                fill: var(--ink);
+                stroke: var(--chrome);
+                stroke-width: 2;
+            }
+
+            .dial-value {
+                font-family: var(--font-mono);
+                font-size: 30px;
+                font-weight: 700;
+                color: var(--amber);
+                text-shadow: 0 0 16px rgba(255, 179, 0, 0.35);
+                display: block;
+                line-height: 1.1;
+                margin-top: -16px;
+            }
+
+            .dial-label {
+                font-family: var(--font-mono);
+                font-size: 12px;
+                letter-spacing: 0.08em;
+                color: var(--chrome-dim);
+                text-transform: uppercase;
+            }
+
+            .cluster-note {
+                margin-top: 20px;
+                font-family: var(--font-mono);
+                font-size: 12px;
+                color: var(--chrome-dim);
+                position: relative;
+                z-index: 1;
+            }
+
+            .cluster-note b {
+                color: var(--hud);
+                font-weight: 400;
+            }
+
+            /* ---------- section headings ---------- */
+
+            .section {
+                padding-block: 88px;
+            }
+
+            .section-head {
+                display: flex;
+                align-items: flex-end;
+                justify-content: space-between;
+                gap: 24px;
+                flex-wrap: wrap;
+                margin-bottom: 38px;
+            }
+
+            .section-head h2 {
+                font-family: var(--font-display);
+                font-weight: 900;
+                font-size: clamp(34px, 4.6vw, 52px);
+                line-height: 1;
+                letter-spacing: -0.025em;
+            }
+
+            .section-head p {
+                max-width: 46ch;
+                color: var(--chrome);
+                font-size: 15px;
+            }
+
+            /* ---------- window sticker ---------- */
+
+            .sticker-section {
+                background: var(--paper);
+                color: #15110f;
+                padding-block: 96px;
+                position: relative;
+            }
+
+            .sticker-grid {
+                display: grid;
+                grid-template-columns: 1fr 0.9fr;
+                gap: 56px;
+                align-items: center;
+            }
+
+            .sticker-section .lead {
+                font-family: var(--font-display);
+                font-weight: 900;
+                font-size: clamp(32px, 4.4vw, 48px);
+                line-height: 1.02;
+                letter-spacing: -0.025em;
+                margin-bottom: 18px;
+            }
+
+            .sticker-section .lead span {
+                color: var(--red);
+            }
+
+            .sticker-section p {
+                max-width: 48ch;
+                color: #4a4240;
+                margin-bottom: 14px;
+            }
+
+            .sticker {
+                background: white;
+                border: 1px solid #c9c4bc;
+                box-shadow: 0 24px 50px rgba(20, 10, 10, 0.22);
+                font-family: var(--font-mono);
+                font-size: 13px;
+                color: #15110f;
+                transform: translateX(70px) rotate(1.2deg);
+                opacity: 0;
+                transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s;
+            }
+
+            .sticker.in {
+                transform: translateX(0) rotate(-1deg);
+                opacity: 1;
+            }
+
+            .sticker-top {
+                background: var(--red);
+                color: white;
+                padding: 10px 18px;
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+                font-family: var(--font-display);
+                font-weight: 900;
+                letter-spacing: 0.02em;
+            }
+
+            .sticker-top b {
+                font-size: 20px;
+                font-style: italic;
+            }
+
+            .sticker-top span {
+                font-size: 11px;
+                letter-spacing: 0.18em;
+            }
+
+            .sticker-title {
+                padding: 16px 18px 12px;
+                border-bottom: 3px double #15110f;
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+            }
+
+            .sticker-title b {
+                font-family: var(--font-display);
+                font-weight: 900;
+                font-size: 24px;
+                letter-spacing: -0.01em;
+            }
+
+            .sticker-title span {
+                font-size: 12px;
+            }
+
+            .sticker-rows {
+                padding: 6px 18px 10px;
+            }
+
+            .sticker-row {
+                display: flex;
+                align-items: baseline;
+                gap: 6px;
+                padding-block: 6px;
+                border-bottom: 1px dotted #b9b3aa;
+            }
+
+            .sticker-row:last-child {
+                border-bottom: none;
+            }
+
+            .sticker-row dt {
+                color: #5b5350;
+            }
+
+            .sticker-row .leader {
+                flex: 1;
+                border-bottom: 1px dotted #b9b3aa;
+                translate: 0 -3px;
+            }
+
+            .sticker-row dd {
+                margin: 0;
+                font-weight: 700;
+                text-align: right;
+            }
+
+            .sticker-foot {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 12px 18px 16px;
+                border-top: 1px solid #d8d3cb;
+            }
+
+            .barcode {
+                width: 130px;
+                height: 34px;
+                background: repeating-linear-gradient(90deg, #15110f 0 2px, transparent 2px 4px, #15110f 4px 7px, transparent 7px 9px, #15110f 9px 10px, transparent 10px 14px);
+            }
+
+            .sticker-foot span {
+                font-size: 11px;
+                color: #5b5350;
+                text-align: right;
+            }
+
+            /* ---------- z06 band ---------- */
+
+            .z06 {
+                position: relative;
+                background:
+                    linear-gradient(90deg, rgba(10, 5, 6, 0.85), rgba(10, 5, 6, 0.3)),
+                    var(--red);
+                overflow: hidden;
+                padding-block: 96px;
+                border-block: 1px solid rgba(255, 255, 255, 0.15);
+            }
+
+            .z06-inner {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 56px;
+                align-items: center;
+            }
+
+            .z06 h2 {
+                font-family: var(--font-display);
+                font-weight: 900;
+                font-style: italic;
+                font-size: clamp(64px, 9vw, 128px);
+                line-height: 0.85;
+                letter-spacing: -0.04em;
+                color: transparent;
+                -webkit-text-stroke: 2px white;
+            }
+
+            .z06 h2 b {
+                color: white;
+                -webkit-text-stroke: 0;
+                font-weight: inherit;
+            }
+
+            .z06 p {
+                max-width: 50ch;
+                color: rgba(255, 255, 255, 0.85);
+                margin-top: 20px;
+            }
+
+            .z06-list {
+                list-style: none;
+                padding: 0;
+                display: grid;
+                gap: 0;
+                border-top: 1px solid rgba(255, 255, 255, 0.3);
+            }
+
+            .z06-list li {
+                display: flex;
+                justify-content: space-between;
+                gap: 20px;
+                padding-block: 13px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+                font-size: 15px;
+            }
+
+            .z06-list li span:first-child {
+                color: rgba(255, 255, 255, 0.75);
+            }
+
+            .z06-list li span:last-child {
+                font-family: var(--font-mono);
+                font-weight: 700;
+            }
+
+            /* ---------- timeline ---------- */
+
+            .timeline {
+                display: grid;
+                grid-auto-flow: column;
+                grid-auto-columns: minmax(210px, 1fr);
+                gap: 0;
+                overflow-x: auto;
+                padding-bottom: 18px;
+                scroll-snap-type: x mandatory;
+                border-top: 1px solid rgba(255, 255, 255, 0.14);
+            }
+
+            .tl-item {
+                scroll-snap-align: start;
+                padding: 26px 24px 8px 0;
+                position: relative;
+                border-right: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .tl-item:last-child {
+                border-right: none;
+            }
+
+            .tl-year {
+                font-family: var(--font-display);
+                font-weight: 900;
+                font-size: 34px;
+                letter-spacing: -0.02em;
+                color: var(--red-bright);
+                line-height: 1;
+            }
+
+            .tl-year::before {
+                content: "";
+                display: block;
+                width: 9px;
+                height: 9px;
+                border-radius: 50%;
+                background: var(--red-bright);
+                margin-bottom: 14px;
+                box-shadow: 0 0 12px var(--red-bright);
+            }
+
+            .tl-item h3 {
+                font-size: 15px;
+                margin-top: 10px;
+            }
+
+            .tl-item p {
+                font-size: 14px;
+                color: var(--chrome);
+                margin-top: 6px;
+                max-width: 30ch;
+            }
+
+            /* ---------- footer ---------- */
+
+            .footer {
+                padding-block: 64px 48px;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .footer-inner {
+                display: flex;
+                justify-content: space-between;
+                gap: 40px;
+                flex-wrap: wrap;
+            }
+
+            .footer .brand {
+                margin-bottom: 12px;
+            }
+
+            .footer p {
+                color: var(--chrome-dim);
+                font-size: 14px;
+                max-width: 44ch;
+            }
+
+            .footer-links {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                font-size: 14px;
+            }
+
+            .footer-links a {
+                color: var(--chrome);
+                text-decoration: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+                align-self: flex-start;
+                padding-bottom: 1px;
+                transition: color 0.2s, border-color 0.2s;
+            }
+
+            .footer-links a:hover {
+                color: white;
+                border-color: var(--red-bright);
+            }
+
+            .credit {
+                margin-top: 40px;
+                padding-top: 20px;
+                border-top: 1px solid rgba(255, 255, 255, 0.08);
+                font-family: var(--font-mono);
+                font-size: 12px;
+                color: var(--chrome-dim);
+                display: flex;
+                justify-content: space-between;
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+
+            /* ---------- lightbox ---------- */
+
+            .lightbox {
+                position: fixed;
+                inset: 0;
+                z-index: 100;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 36px;
+                background: rgba(5, 3, 4, 0.9);
+                backdrop-filter: blur(6px);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.3s;
+                cursor: zoom-out;
+            }
+
+            .lightbox.open {
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .lightbox img {
+                max-width: 100%;
+                max-height: 100%;
+                border-radius: 6px;
+                box-shadow: 0 30px 80px black;
+                transform: scale(0.94);
+                transition: transform 0.3s;
+            }
+
+            .lightbox.open img {
+                transform: scale(1);
+            }
+
+            .lightbox-close {
+                position: absolute;
+                top: 18px;
+                right: 22px;
+                font-family: var(--font-mono);
+                font-size: 13px;
+                color: var(--chrome);
+                background: none;
+                border: 1px solid rgba(255, 255, 255, 0.25);
+                border-radius: 4px;
+                padding: 6px 12px;
+                cursor: pointer;
+            }
+
+            /* ---------- responsive ---------- */
+
+            @media (max-width: 960px) {
+                .hero-inner, .sticker-grid, .z06-inner {
+                    grid-template-columns: 1fr;
+                }
+
+                .hero {
+                    padding-block: 48px 64px;
+                }
+
+                .hero-visual {
+                    order: -1;
+                    padding: 30px 0 0 18px;
+                }
+
+                .hero-word {
+                    top: -18px;
+                    font-size: clamp(120px, 32vw, 200px);
+                }
+
+                .dials {
+                    grid-template-columns: repeat(3, 1fr);
+                    gap: 8px;
+                }
+
+                .dial-value {
+                    font-size: 22px;
+                }
+
+                .sticker {
+                    transform: rotate(1deg);
+                }
+
+                .sticker.in {
+                    transform: rotate(-1deg);
+                }
+
+                .section, .z06, .sticker-section {
+                    padding-block: 64px;
+                }
+            }
+
+            @media (max-width: 560px) {
+                .nav-links {
+                    gap: 16px;
+                    font-size: 13px;
+                }
+
+                .brand span {
+                    display: none;
+                }
+
+                .dials {
+                    grid-template-columns: 1fr;
+                }
+
+                .dial svg {
+                    width: 150px;
+                }
+
+                .hero-actions .btn {
+                    flex: 1;
+                    justify-content: center;
+                }
+
+                .timeline {
+                    grid-auto-columns: minmax(180px, 80%);
+                }
+            }
+
+            @media (hover: none) {
+                .car-frame img {
+                    cursor: pointer;
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                html {
+                    scroll-behavior: auto;
+                }
+
+                *, *::before, *::after {
+                    animation-duration: 0.001ms !important;
+                    transition-duration: 0.001ms !important;
+                }
+
+                .sticker {
+                    transform: none;
+                    opacity: 1;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header class="nav">
+            <div class="wrap nav-inner">
+                <a class="brand" href="#top" aria-label="C5 Corvette, back to top">
+                    <b>C5</b><span>Corvette</span>
+                </a>
+                <nav class="nav-links" aria-label="Sections">
+                    <a href="#numbers">The numbers</a>
+                    <a href="#sticker">Window sticker</a>
+                    <a href="#z06">Z06</a>
+                    <a href="#timeline">Timeline</a>
+                </nav>
+            </div>
+        </header>
+
+        <main id="top">
+            <!-- hero -->
+            <section class="hero">
+                <div class="wrap hero-inner">
+                    <div class="hero-copy">
+                        <p class="hero-meta">1997–2004 · Bowling Green, Kentucky</p>
+                        <h1>The fifth<br>generation.<br><em>Still America's<br>sports car.</em></h1>
+                        <p>
+                            The C5 was the first all-new Corvette in more than a decade: a
+                            hydroformed steel frame, a rear-mounted transaxle, and the LS1
+                            small-block V8 putting the engine behind the driver's feet instead
+                            of under the front axle line.
+                        </p>
+                        <div class="hero-actions">
+                            <a class="btn btn-red" href="#numbers">See the numbers <span class="arrow">→</span></a>
+                            <button class="btn btn-ghost" type="button" id="openPhoto">Open the photo</button>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual">
+                        <div class="hero-word" aria-hidden="true">C5</div>
+                        <figure class="car-frame">
+                            <img src="c5.png" alt="C5 Chevrolet Corvette" id="carPhoto" tabindex="0" role="button" aria-label="Open the C5 Corvette photo full size">
+                        </figure>
+                        <div class="car-caption">
+                            <span>Fig. 1: C5 Corvette</span>
+                            <span>Click to enlarge · <kbd>Esc</kbd> to close</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- gauge cluster -->
+            <section class="numbers" id="numbers" aria-labelledby="numbers-title">
+                <div class="wrap">
+                    <div class="cluster">
+                        <div class="cluster-head">
+                            <h2 id="numbers-title">Instrument cluster</h2>
+                            <p>Factory figures, approximate. Scales are illustrative.</p>
+                        </div>
+
+                        <div class="dials">
+                            <figure class="dial" data-value="4.8" data-min="0" data-max="8" data-decimals="1" data-suffix="s">
+                                <svg viewBox="0 0 120 120" aria-hidden="true">
+                                    <path class="track" d="M 20.2 83 A 46 46 0 1 1 99.8 83" />
+                                    <g class="ticks"></g>
+                                    <line class="needle" x1="60" y1="60" x2="60" y2="24" />
+                                    <circle class="hub" cx="60" cy="60" r="5" />
+                                </svg>
+                                <span class="dial-value">0</span>
+                                <span class="dial-label">0–60 mph</span>
+                            </figure>
+
+                            <figure class="dial" data-value="350" data-min="0" data-max="500" data-decimals="0" data-suffix=" hp">
+                                <svg viewBox="0 0 120 120" aria-hidden="true">
+                                    <path class="track" d="M 20.2 83 A 46 46 0 1 1 99.8 83" />
+                                    <g class="ticks"></g>
+                                    <line class="needle" x1="60" y1="60" x2="60" y2="24" />
+                                    <circle class="hub" cx="60" cy="60" r="5" />
+                                </svg>
+                                <span class="dial-value">0</span>
+                                <span class="dial-label">Power (LS1)</span>
+                            </figure>
+
+                            <figure class="dial" data-value="175" data-min="0" data-max="200" data-decimals="0" data-suffix=" mph">
+                                <svg viewBox="0 0 120 120" aria-hidden="true">
+                                    <path class="track" d="M 20.2 83 A 46 46 0 1 1 99.8 83" />
+                                    <g class="ticks"></g>
+                                    <line class="needle" x1="60" y1="60" x2="60" y2="24" />
+                                    <circle class="hub" cx="60" cy="60" r="5" />
+                                </svg>
+                                <span class="dial-value">0</span>
+                                <span class="dial-label">Top speed</span>
+                            </figure>
+                        </div>
+
+                        <p class="cluster-note">
+                            <b>● READY</b> · 0–60 and top speed are approximate for a base coupe with the
+                            6-speed manual. Power is the LS1 at 350 hp (2001–2004); early cars were rated 345 hp.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- window sticker -->
+            <section class="sticker-section" id="sticker" aria-labelledby="sticker-title">
+                <div class="wrap sticker-grid">
+                    <div>
+                        <h2 class="lead" id="sticker-title">Everything the car was, <span>on one label.</span></h2>
+                        <p>
+                            Chevrolet's window sticker is the most honest portrait of a car:
+                            model, engine, body, drivetrain, all printed in dot-matrix type and
+                            taped to the glass.
+                        </p>
+                        <p>
+                            The C5's entry is a good one. A 5.7-litre pushrod V8, rear-wheel
+                            drive, a transaxle behind the seats, and a hydroformed frame that
+                            the convertible shared without extra stiffening.
+                        </p>
+                    </div>
+
+                    <aside class="sticker" id="stickerCard" aria-label="C5 Corvette specification label">
+                        <div class="sticker-top">
+                            <b>CHEVROLET</b>
+                            <span>MONRONEY LABEL</span>
+                        </div>
+                        <div class="sticker-title">
+                            <b>CORVETTE</b>
+                            <span>MODEL YEARS 1997–2004</span>
+                        </div>
+                        <dl class="sticker-rows">
+                            <div class="sticker-row">
+                                <dt>Generation</dt><span class="leader"></span><dd>C5</dd>
+                            </div>
+                            <div class="sticker-row">
+                                <dt>Assembly</dt><span class="leader"></span><dd>Bowling Green, KY</dd>
+                            </div>
+                            <div class="sticker-row">
+                                <dt>Engine</dt><span class="leader"></span><dd>LS1 · LS6</dd>
+                            </div>
+                            <div class="sticker-row">
+                                <dt>Displacement</dt><span class="leader"></span><dd>5.7 L V8</dd>
+                            </div>
+                            <div class="sticker-row">
+                                <dt>Valvetrain</dt><span class="leader"></span><dd>OHV · 16 valves</dd>
+                            </div>
+                            <div class="sticker-row">
+                                <dt>Drivetrain</dt><span class="leader"></span><dd>RWD · transaxle</dd>
+                            </div>
+                            <div class="sticker-row">
+                                <dt>Transmission</dt><span class="leader"></span><dd>6-speed manual</dd>
+                            </div>
+                            <div class="sticker-row">
+                                <dt>Also offered</dt><span class="leader"></span><dd>4-speed automatic</dd>
+                            </div>
+                            <div class="sticker-row">
+                                <dt>Body styles</dt><span class="leader"></span><dd>Coupe · Convertible</dd>
+                            </div>
+                            <div class="sticker-row">
+                                <dt>Frame</dt><span class="leader"></span><dd>Hydroformed steel</dd>
+                            </div>
+                        </dl>
+                        <div class="sticker-foot">
+                            <div class="barcode" aria-hidden="true"></div>
+                            <span>C5 · FIFTH GENERATION<br>AMERICA'S SPORTS CAR</span>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- Z06 -->
+            <section class="z06" id="z06" aria-labelledby="z06-title">
+                <div class="wrap z06-inner">
+                    <div>
+                        <h2 id="z06-title"><b>Z</b>06</h2>
+                        <p>
+                            Chevrolet brought back the Z06 name for 2001 as a lighter fixed-roof
+                            hardtop with the LS6 engine, a stiffer suspension, brake cooling
+                            ducts and a cold-air intake. By 2002 it made 405 hp.
+                        </p>
+                    </div>
+                    <ul class="z06-list">
+                        <li><span>Introduced</span><span>2001</span></li>
+                        <li><span>Engine</span><span>LS6 5.7 L V8</span></li>
+                        <li><span>Power, 2001</span><span>385 hp</span></li>
+                        <li><span>Power, 2002–04</span><span>405 hp</span></li>
+                        <li><span>Torque, 2002–04</span><span>400 lb-ft</span></li>
+                        <li><span>0–60 mph</span><span>~3.9 s</span></li>
+                        <li><span>Curb weight</span><span>~3,115 lb</span></li>
+                        <li><span>Suspension</span><span>FE4</span></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- timeline -->
+            <section class="section" id="timeline" aria-labelledby="timeline-title">
+                <div class="wrap">
+                    <div class="section-head">
+                        <h2 id="timeline-title">Seven model years</h2>
+                        <p>The C5 ran from 1997 to 2004, with the Z06 arriving halfway through and the Corvette's 50th anniversary falling in 2003.</p>
+                    </div>
+
+                    <div class="timeline" tabindex="0" aria-label="C5 model year timeline, scrolls horizontally">
+                        <article class="tl-item">
+                            <div class="tl-year">1997</div>
+                            <h3>The C5 arrives</h3>
+                            <p>Coupe launches with the LS1 V8 and a rear transaxle.</p>
+                        </article>
+                        <article class="tl-item">
+                            <div class="tl-year">1998</div>
+                            <h3>Convertible returns</h3>
+                            <p>Open-top C5 joins, and the car paces the Indianapolis 500.</p>
+                        </article>
+                        <article class="tl-item">
+                            <div class="tl-year">1999</div>
+                            <h3>Hardtop added</h3>
+                            <p>Fixed-roof coupe joins the lineup, the basis for the later Z06.</p>
+                        </article>
+                        <article class="tl-item">
+                            <div class="tl-year">2001</div>
+                            <h3>Z06 debuts</h3>
+                            <p>LS6 power, FE4 suspension, brake ducts, cold-air intake.</p>
+                        </article>
+                        <article class="tl-item">
+                            <div class="tl-year">2002</div>
+                            <h3>405 hp</h3>
+                            <p>Z06 output climbs, and the base LS1 is rated 350 hp.</p>
+                        </article>
+                        <article class="tl-item">
+                            <div class="tl-year">2003</div>
+                            <h3>50th anniversary</h3>
+                            <p>Corvette celebrates 50 years, marked with anniversary editions.</p>
+                        </article>
+                        <article class="tl-item">
+                            <div class="tl-year">2004</div>
+                            <h3>Final year</h3>
+                            <p>Last C5 model year before the C6 arrives, including a Le Mans commemorative edition.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="wrap">
+                <div class="footer-inner">
+                    <div>
+                        <div class="brand"><b>C5</b><span>Corvette</span></div>
+                        <p>
+                            A landing page about the fifth-generation Corvette. Specs are
+                            approximate manufacturer figures, gathered for reference rather than
+                            competition.
+                        </p>
+                    </div>
+                    <div class="footer-links">
+                        <a href="https://www.corvsport.com/corvette-models/corvette-generations/c5-corvette-hub/" target="_blank" rel="noopener">C5 Corvette hub on Corvsport</a>
+                        <a href="https://www.corvsport.com/2004-c5-corvette-image-gallery/" target="_blank" rel="noopener">C5 Corvette image gallery</a>
+                    </div>
+                </div>
+                <div class="credit">
+                    <span>School project · Gangesh Kaushik · Class 9 · Roll 926</span>
+                    <span>Not affiliated with Chevrolet or General Motors.</span>
+                </div>
+            </div>
+        </footer>
+
+        <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="C5 Corvette photo" aria-hidden="true">
+            <button class="lightbox-close" type="button" id="closePhoto">Close <span aria-hidden="true">Esc</span></button>
+            <img src="c5.png" alt="C5 Chevrolet Corvette, full size">
+        </div>
+
+        <script>
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            /* Build gauge tick marks */
+            document.querySelectorAll('.dial').forEach((dial) => {
+                const ticks = dial.querySelector('.ticks');
+                const SVGNS = 'http://www.w3.org/2000/svg';
+                for (let i = 0; i <= 12; i++) {
+                    const angle = (-120 + (240 * i) / 12) * (Math.PI / 180);
+                    const outer = 46;
+                    const inner = i % 3 === 0 ? 37 : 41;
+                    const line = document.createElementNS(SVGNS, 'line');
+                    line.setAttribute('x1', 60 + outer * Math.sin(angle));
+                    line.setAttribute('y1', 60 - outer * Math.cos(angle));
+                    line.setAttribute('x2', 60 + inner * Math.sin(angle));
+                    line.setAttribute('y2', 60 - inner * Math.cos(angle));
+                    line.setAttribute('class', i % 3 === 0 ? 'tick major' : 'tick');
+                    ticks.appendChild(line);
+                }
+            });
+
+            /* Animate a dial's needle and counter */
+            const runDial = (dial) => {
+                if (dial.dataset.done) return;
+                dial.dataset.done = '1';
+
+                const value = parseFloat(dial.dataset.value);
+                const min = parseFloat(dial.dataset.min);
+                const max = parseFloat(dial.dataset.max);
+                const decimals = parseInt(dial.dataset.decimals, 10);
+                const suffix = dial.dataset.suffix || '';
+                const needle = dial.querySelector('.needle');
+                const out = dial.querySelector('.dial-value');
+                const fraction = Math.min(1, Math.max(0, (value - min) / (max - min)));
+                const angle = -120 + 240 * fraction;
+
+                needle.style.transform = `rotate(${angle}deg)`;
+
+                if (reduceMotion) {
+                    out.textContent = value.toFixed(decimals) + suffix;
+                    return;
+                }
+
+                const start = performance.now();
+                const duration = 1400;
+                const step = (now) => {
+                    const t = Math.min(1, (now - start) / duration);
+                    const eased = 1 - Math.pow(1 - t, 3);
+                    out.textContent = (value * eased).toFixed(decimals) + suffix;
+                    if (t < 1) requestAnimationFrame(step);
+                };
+                requestAnimationFrame(step);
+            };
+
+            /* Observe things that animate when scrolled into view */
+            const onScreen = (el, cb, threshold = 0.35) => {
+                if (!('IntersectionObserver' in window)) { cb(el); return; }
+                const io = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            cb(entry.target);
+                            io.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold });
+                io.observe(el);
+            };
+
+            document.querySelectorAll('.dial').forEach((dial) => onScreen(dial, runDial, 0.4));
+            onScreen(document.getElementById('stickerCard'), (el) => el.classList.add('in'), 0.25);
+
+            /* Hero photo tilt */
+            const carFrame = document.querySelector('.car-frame');
+            const carPhoto = document.getElementById('carPhoto');
+            if (window.matchMedia('(hover: hover)').matches && !reduceMotion) {
+                carFrame.addEventListener('pointermove', (e) => {
+                    const r = carFrame.getBoundingClientRect();
+                    const x = (e.clientX - r.left) / r.width - 0.5;
+                    const y = (e.clientY - r.top) / r.height - 0.5;
+                    carPhoto.style.transform =
+                        `rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg) scale(1.03)`;
+                });
+                carFrame.addEventListener('pointerleave', () => {
+                    carPhoto.style.transform = '';
+                });
+            }
+
+            /* Lightbox */
+            const lightbox = document.getElementById('lightbox');
+            const closeBtn = document.getElementById('closePhoto');
+            const openLightbox = () => {
+                lightbox.classList.add('open');
+                lightbox.setAttribute('aria-hidden', 'false');
+                closeBtn.focus();
+            };
+            const closeLightbox = () => {
+                if (!lightbox.classList.contains('open')) return;
+                lightbox.classList.remove('open');
+                lightbox.setAttribute('aria-hidden', 'true');
+                carPhoto.focus();
+            };
+            carPhoto.addEventListener('click', openLightbox);
+            document.getElementById('openPhoto').addEventListener('click', openLightbox);
+            carPhoto.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openLightbox();
+                }
+            });
+            closeBtn.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', (e) => {
+                if (e.target !== closeBtn) closeLightbox();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeLightbox();
+            });
+
+            /* Button ripples */
+            document.querySelectorAll('.btn').forEach((btn) => {
+                btn.addEventListener('pointerdown', (e) => {
+                    const r = btn.getBoundingClientRect();
+                    const size = Math.max(r.width, r.height);
+                    const ripple = document.createElement('span');
+                    ripple.className = 'ripple';
+                    ripple.style.width = ripple.style.height = `${size}px`;
+                    ripple.style.left = `${e.clientX - r.left - size / 2}px`;
+                    ripple.style.top = `${e.clientY - r.top - size / 2}px`;
+                    btn.appendChild(ripple);
+                    ripple.addEventListener('animationend', () => ripple.remove());
+                });
+            });
+
+            /* Active nav link while scrolling */
+            const links = [...document.querySelectorAll('.nav-links a')];
+            const sections = links
+                .map((a) => document.querySelector(a.getAttribute('href')))
+                .filter(Boolean);
+
+            if ('IntersectionObserver' in window) {
+                const navObserver = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting) return;
+                        links.forEach((a) => {
+                            a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`);
+                        });
+                    });
+                }, { rootMargin: '-40% 0px -50% 0px' });
+                sections.forEach((s) => navObserver.observe(s));
+            }
+        </script>
+    </body>
+</html>
